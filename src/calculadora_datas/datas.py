@@ -46,3 +46,22 @@ def dias_para_data_futura(
         )
 
     return (data_futura - hoje).days
+
+
+def dias_desde_data_passada(
+    data_passada: date,
+    data_referencia: date | None = None,
+) -> int:
+    """
+    Calcula quantos dias inteiros se passaram desde uma data no passado.
+
+    Levanta ValueError se data_passada não for estritamente anterior a data_referencia.
+    """
+    hoje = data_referencia if data_referencia is not None else date.today()
+
+    if data_passada >= hoje:
+        raise ValueError(
+            "A data informada deve ser anterior à data de referência (no passado)."
+        )
+
+    return (hoje - data_passada).days
